@@ -8,7 +8,6 @@ describe('posthog', () => {
 
   it('loads without throwing and stays disabled when not configured', async () => {
     vi.stubEnv('VITE_POSTHOG_KEY', '');
-    vi.stubEnv('VITE_POSTHOG_HOST', '');
 
     const { default: posthog, isPostHogConfigured } = await import('./posthog');
 
@@ -16,16 +15,32 @@ describe('posthog', () => {
     expect(posthog.init).not.toHaveBeenCalled();
   });
 
-  it('initializes PostHog when key and host are configured', async () => {
+  it('initializes PostHog through the reverse proxy in cookieless mode', async () => {
     vi.stubEnv('VITE_POSTHOG_KEY', 'phc_test');
-    vi.stubEnv('VITE_POSTHOG_HOST', 'https://eu.i.posthog.com');
 
     const { default: posthog, isPostHogConfigured } = await import('./posthog');
 
     expect(isPostHogConfigured).toBe(true);
     expect(posthog.init).toHaveBeenCalledWith(
       'phc_test',
-      expect.objectContaining({ api_host: 'https://eu.i.posthog.com' })
+      expect.objectContaining({
+        api_host: 'https://yes.salnikov.no',
+        ui_host: 'https://eu.posthog.com',
+        defaults: '2026-08-30',
+        cookieless_mode: 'always',
+      })
+    );
+  });
+
+  it('ignores a legacy VITE_POSTHOG_HOST so events cannot bypass the proxy', async () => {
+    vi.stubEnv('VITE_POSTHOG_KEY', 'phc_test');
+    vi.stubEnv('VITE_POSTHOG_HOST', 'https://eu.i.posthog.com');
+
+    const { default: posthog } = await import('./posthog');
+
+    expect(posthog.init).toHaveBeenCalledWith(
+      'phc_test',
+      expect.objectContaining({ api_host: 'https://yes.salnikov.no' })
     );
   });
 });

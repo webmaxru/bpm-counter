@@ -1,26 +1,33 @@
 import posthog from 'posthog-js';
 
 const posthogKey = import.meta.env.VITE_POSTHOG_KEY;
-const posthogHost = import.meta.env.VITE_POSTHOG_HOST;
 
-export const isPostHogConfigured = Boolean(posthogKey && posthogHost);
+// Managed reverse proxy for events, flags, assets and logs. The host is public,
+// so it lives in code: a stale build secret could otherwise silently send
+// events straight to an ad-blocked PostHog domain.
+const POSTHOG_API_HOST = 'https://yes.salnikov.no';
+// With a proxy as api_host, ui_host must be the real PostHog app URL so that
+// toolbar and in-app links resolve correctly.
+const POSTHOG_UI_HOST = 'https://eu.posthog.com';
+
+export const isPostHogConfigured = Boolean(posthogKey);
 
 if (!isPostHogConfigured) {
   // Warn instead of throwing: .env is not committed, so tests, CI and fresh
-  // clones run without these variables.
+  // clones run without this variable.
   if (import.meta.env.DEV && import.meta.env.MODE !== 'test') {
-    const missingVariable = posthogKey
-      ? 'VITE_POSTHOG_HOST'
-      : 'VITE_POSTHOG_KEY';
-
     console.warn(
-      `${missingVariable} is not configured, so PostHog events are not captured. Copy .env.example to .env and set it.`
+      'VITE_POSTHOG_KEY is not configured, so PostHog events are not captured. Copy .env.example to .env and set it.'
     );
   }
 } else {
   posthog.init(posthogKey, {
-    api_host: posthogHost,
+    api_host: POSTHOG_API_HOST,
+    ui_host: POSTHOG_UI_HOST,
     defaults: '2026-08-30',
+    // No cookies or local/session storage. "Enable cookieless tracking" must be
+    // on in the PostHog project settings, otherwise these events are ignored.
+    cookieless_mode: 'always',
     logs: {
       serviceName: 'bpm-counter-web',
       environment: import.meta.env.MODE,
