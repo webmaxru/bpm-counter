@@ -79,8 +79,13 @@ There is no store tag for the website. Do not confuse squad package tags
 | `VITE_GA4_MEASUREMENT_ID` | Secret (optional) | Google Analytics 4 |
 | `VITE_ADSENSE_SLOT_IN_ARTICLE` | Secret (optional) | AdSense slot |
 | `VITE_ADSENSE_SLOT_MULTIPLEX` | Secret (optional) | AdSense multiplex |
-| `VITE_POSTHOG_KEY` | Secret (optional) | PostHog |
-| `VITE_POSTHOG_HOST` | Secret (optional) | PostHog host |
+| `VITE_POSTHOG_KEY` | Secret (optional) | PostHog project token |
+
+PostHog sends events through the `https://yes.salnikov.no` managed reverse
+proxy in cookieless mode; both are set in `src/posthog.js`, so the token is the
+only build input and a former `VITE_POSTHOG_HOST` secret is no longer read. The
+PostHog project itself must have **Enable cookieless tracking** turned on
+(Settings → Project → Web analytics), otherwise cookieless events are ignored.
 
 `SKIP_DEPLOY_ON_MISSING_SECRETS` is set in the workflow so fork CI can run
 without the Azure token. Production deploys still need the token on the
