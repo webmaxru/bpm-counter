@@ -69,5 +69,10 @@
     <div id="root"></div>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <script type="module" src="/src/index.jsx"></script>
+    <!-- WebMCP agent tools as their own entry chunk (src/webmcpEntry.js):
+         typed, read-only BPM calculators registered on both surfaces of
+         the one evolving spec (window.toolManager + document.modelContext),
+         discoverable without executing the full app bundle. -->
+    <script type="module" src="/src/webmcpEntry.js"></script>
   </body>
 </html>

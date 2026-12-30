@@ -4,7 +4,6 @@ import './posthog';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import { registerBpmAgentTools } from './webmcpTools';
 import ReactGA from 'react-ga4';
 import { getAppInsights } from './TelemetryService';
 import {
@@ -25,11 +24,6 @@ ReactGA.initialize(import.meta.env.VITE_GA4_MEASUREMENT_ID, {
     send_page_view: false,
   },
 });
-
-// WebMCP: expose the BPM calculators as typed, read-only agent tools on
-// whichever surface this browser offers (specified window.toolManager
-// and/or current document.modelContext). No-op without WebMCP.
-void registerBpmAgentTools(window);
 
 const root = createRoot(document.getElementById('root'));
 root.render(
