@@ -57,6 +57,19 @@ describe('agentprose index', () => {
     expect(post.tags).toContain('norsk');
   });
 
+  test('llms.txt cross-promotes the author books and skills and names the WebMCP tools', () => {
+    const llms = createLlmsTxt(pages);
+    expect(llms).toContain('## More by Maxim Salnikov');
+    expect(llms).toContain('https://webmcp.salnikov.no');
+    expect(llms).toContain('https://salnikov.gumroad.com/l/tools-not-clicks');
+    expect(llms).toContain('https://apm.salnikov.no');
+    expect(llms).toContain('https://aw.salnikov.no');
+    expect(llms).toContain('https://github.com/webmaxru/ai-native-dev');
+    expect(llms).toContain('window.toolManager.registerTool');
+    expect(llms).toContain('document.modelContext.registerTool');
+    expect(llms).toContain('calculate_bpm_note_durations');
+  });
+
   test('llms.txt links every page exactly once', () => {
     const llms = createLlmsTxt(pages);
     expect(llms.startsWith('# BPM Techno\n')).toBe(true);
