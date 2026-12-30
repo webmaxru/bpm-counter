@@ -1,15 +1,19 @@
-import {
-  BPM_AGENT_TOOLS,
-  registerBpmAgentTools,
-  toCurrentTool,
-  toSpecifiedTool,
-} from './webmcpTools';
+import '../public/webmcp-tools.js';
+import { GENRE_RANGES, TEMPO_MAX, TEMPO_MIN } from './content/tempoPages.js';
+
 import { calculateNoteDurations } from './BpmToMs.jsx';
 import { calculateRates } from './BpmToHz.jsx';
 import { calculateTempoFamily } from './BpmConverter.jsx';
 import { barsToSeconds, secondsToBars } from './BarsToTime.jsx';
 import { pitchPercent, pitchRangeBounds, semitoneShift } from './PitchRange.jsx';
 import { calculateTapBpm } from './TapTempo.jsx';
+
+const {
+  BPM_AGENT_TOOLS,
+  registerBpmAgentTools,
+  toCurrentTool,
+  toSpecifiedTool,
+} = globalThis.BpmAgentTools;
 
 const byName = Object.fromEntries(BPM_AGENT_TOOLS.map((tool) => [tool.name, tool]));
 
@@ -18,6 +22,15 @@ async function run(name, input) {
 }
 
 describe('BPM WebMCP tool definitions', () => {
+  test('standalone script genre ranges mirror tempoPages', async () => {
+    const result = await run('get_tempo_reference', { bpm: 128 });
+    expect(result.genres).toEqual(
+      GENRE_RANGES.filter((genre) => 128 >= genre.min && 128 <= genre.max)
+    );
+    expect(TEMPO_MIN).toBe(60);
+    expect(TEMPO_MAX).toBe(200);
+  });
+
   test('every tool has a unique verb name, description and valid schemas', () => {
     expect(new Set(BPM_AGENT_TOOLS.map((tool) => tool.name)).size).toBe(
       BPM_AGENT_TOOLS.length
