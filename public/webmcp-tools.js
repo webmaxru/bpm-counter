@@ -1,3 +1,4 @@
+(() => {
 // WebMCP tools for BPM Techno: the site's calculators as typed, read-only
 // agent tools, so a browser agent gets numbers instead of clicking inputs.
 //
@@ -18,7 +19,29 @@
 // visitor's to grant). Formulas mirror the on-page tools; the tests pin
 // them against the components' exported calculators.
 
-import { GENRE_RANGES, TEMPO_MAX, TEMPO_MIN } from './content/tempoPages.js';
+// Standalone classic script (public/, copied verbatim): agents and
+// agent-readiness checkers can discover the registrations statically,
+// without executing the full app bundle. Genre ranges mirror
+// src/content/tempoPages.js and are pinned by src/webmcpTools.test.js.
+const TEMPO_MIN = 60;
+const TEMPO_MAX = 200;
+const GENRE_RANGES = Object.freeze([
+  { name: 'ambient/downtempo', min: 60, max: 100, note: 'beatless ambient may not have a useful BPM at all' },
+  { name: 'hip-hop', min: 70, max: 100, note: 'boom-bap often sits around 85–95' },
+  { name: 'reggae/dub', min: 70, max: 100, note: 'the off-beat skank can make the pulse feel faster than it is' },
+  { name: 'reggaeton/dembow', min: 88, max: 100, note: 'the dembow rhythm repeats every beat, so the tempo is easy to hear' },
+  { name: 'pop', min: 90, max: 130, note: 'a wide band; the genre is defined by songwriting, not tempo' },
+  { name: 'disco', min: 105, max: 130, note: 'steady four-on-the-floor sections are easy to count' },
+  { name: 'house', min: 118, max: 130, note: 'most club house clusters around 120–128' },
+  { name: 'UK garage/breakbeat', min: 125, max: 140, note: 'shuffled and broken drums can make the count ambiguous' },
+  { name: 'techno', min: 125, max: 150, note: 'from restrained 125 to fast, hard styles near 150' },
+  { name: 'trance', min: 128, max: 145, note: 'a regular kick usually gives a clear pulse' },
+  { name: 'dubstep', min: 135, max: 145, note: 'usually counted around 140 but felt at half-time, near 70' },
+  { name: 'hardstyle', min: 145, max: 160, note: 'most releases sit near 150' },
+  { name: 'footwork/juke', min: 155, max: 165, note: 'built around 160 with half-time and triplet patterns' },
+  { name: 'drum and bass', min: 160, max: 180, note: 'modern releases mostly sit at 170–176; often felt at half-time' },
+  { name: 'hardcore/gabber', min: 160, max: 200, note: 'speedcore and some gabber go well beyond 200' },
+]);
 
 const SITE = 'https://bpmtech.no';
 
@@ -90,7 +113,7 @@ function tool({ name, title, description, inputSchema, outputProperties, run }) 
   };
 }
 
-export const BPM_AGENT_TOOLS = Object.freeze([
+const BPM_AGENT_TOOLS = Object.freeze([
   tool({
     name: 'list_bpm_tools',
     title: 'List BPM Techno tools',
@@ -411,7 +434,7 @@ export const BPM_AGENT_TOOLS = Object.freeze([
 // Specified surface: agent-facing fields nest under naturalLanguageProperties
 // (a tool without it is not exposed to the browser agent), and the read-only
 // annotation is effectHint "none" there.
-export function toSpecifiedTool(agentTool) {
+function toSpecifiedTool(agentTool) {
   return {
     name: agentTool.name,
     naturalLanguageProperties: {
@@ -426,7 +449,7 @@ export function toSpecifiedTool(agentTool) {
 }
 
 // Current origin-trial surface: flat fields on the tool dictionary.
-export function toCurrentTool(agentTool) {
+function toCurrentTool(agentTool) {
   return {
     name: agentTool.name,
     title: agentTool.title,
@@ -444,7 +467,7 @@ export function toCurrentTool(agentTool) {
  * when both surfaces share one registry) simply gets fewer registrations.
  * Returns which surfaces accepted at least one tool.
  */
-export async function registerBpmAgentTools(win = globalThis) {
+async function registerBpmAgentTools(win = globalThis) {
   const surfaces = [];
   const attempts = [];
 
@@ -477,3 +500,17 @@ export async function registerBpmAgentTools(win = globalThis) {
   await Promise.allSettled(attempts);
   return surfaces;
 }
+
+// Exposed for tests and for agents inspecting the page; registration runs
+// immediately in a browser and is a no-op without WebMCP.
+globalThis.BpmAgentTools = {
+  BPM_AGENT_TOOLS,
+  registerBpmAgentTools,
+  toCurrentTool,
+  toSpecifiedTool,
+};
+if (typeof window !== 'undefined') {
+  void registerBpmAgentTools(window);
+}
+
+})();
