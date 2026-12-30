@@ -1,4 +1,7 @@
 const growthUpdatedDate = '2026-10-16';
+// Intent-page and guide refresh, 2026-12-30. Only pages actually edited
+// carry this date so sitemap lastmod stays honest for the rest.
+const seoUpdatedDate = '2026-12-30';
 
 const REFERENCE_TEMPOS = Object.freeze([
   60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 118, 120, 122, 124, 125,
@@ -42,10 +45,10 @@ export const growthPages = Object.freeze([
     title: 'Free BPM Tools for DJs and Producers | BPM Techno',
     description:
       'All BPM Techno tools in one place: real-time BPM counter, audio file analysis, tap tempo, metronome, BPM to ms, BPM to Hz, bars to seconds, pitch range and half/double-time converter.',
-    heading: 'BPM tools',
+    heading: 'Free BPM tools for DJs and producers',
     lede:
       'Every tool on BPM Techno runs inside your browser, works offline once loaded, and never uploads your audio. Pick the one that matches the question you have right now.',
-    updatedDate: growthUpdatedDate,
+    updatedDate: seoUpdatedDate,
     sections: [
       {
         heading: 'Find the tempo of music',
@@ -56,6 +59,7 @@ export const growthPages = Object.freeze([
           { href: '/', label: 'Real-time BPM counter (microphone)' },
           { href: '/upload', label: 'Analyze BPM from an audio file or URL' },
           { href: '/tools/tap-tempo', label: 'Tap tempo BPM counter' },
+          { href: '/guides/how-to-find-bpm-of-a-song', label: 'Guide: how to find the BPM of a song' },
         ],
       },
       {
@@ -92,10 +96,10 @@ export const growthPages = Object.freeze([
     title: 'BPM and Beatmatching Guides for DJs | BPM Techno',
     description:
       'Short, practical guides on tempo: how BPM detection works, typical BPM by genre, beatmatching basics, analyzing audio URLs and a BPM reference table for ms, Hz and bar lengths.',
-    heading: 'BPM guides',
+    heading: 'BPM guides for DJs and producers',
     lede:
       'Plain explanations of the tempo questions DJs and producers actually run into, written to be read in a few minutes and used right away with the tools.',
-    updatedDate: growthUpdatedDate,
+    updatedDate: seoUpdatedDate,
     sections: [
       {
         heading: 'Understanding tempo',
@@ -103,8 +107,11 @@ export const growthPages = Object.freeze([
           'These guides explain what a BPM number does and does not tell you, why detectors sometimes report half or double the tempo you hear, and which ranges each genre tends to live in.',
         ],
         links: [
+          { href: '/guides/how-to-find-bpm-of-a-song', label: 'How to find the BPM of a song (4 ways)' },
           { href: '/guides/how-bpm-detection-works', label: 'How browser BPM detection works' },
           { href: '/guides/genre-bpm-ranges', label: 'Typical BPM ranges by music genre' },
+          { href: '/guides/club-tempo-120-to-135', label: 'Club tempo guide: 120 to 135 BPM for house and techno' },
+          { href: '/guides/174-bpm-drum-and-bass', label: '174 BPM drum and bass: half-time, mixing and production' },
           { href: '/guides/bpm-reference-table', label: 'BPM reference table: ms, Hz and bar lengths' },
         ],
       },
@@ -354,13 +361,13 @@ export const growthPages = Object.freeze([
     path: '/tools/metronome',
     category: 'tool',
     structuredDataType: 'WebApplication',
-    title: 'Free Online Metronome, 30 to 300 BPM | BPM Techno',
+    title: 'Free Online Metronome — 30 to 300 BPM Click | BPM Techno',
     description:
-      'A free online metronome with an accented downbeat, 2 to 7 beats per bar, a tempo slider and ±1/±5 BPM buttons. Runs in the browser with sample-accurate timing from the Web Audio API; works offline after the first load.',
-    heading: 'Online metronome',
+      'Free online metronome, 30-300 BPM, with accented downbeat and 2 to 7 beats per bar. Sample-accurate click for beatmatching practice and checking a detected tempo. Works offline.',
+    heading: 'Free online metronome',
     lede:
-      'Set a tempo, pick the beats per bar and press start. The click is scheduled by the browser audio engine rather than a timer, so it stays steady even when the tab is busy.',
-    updatedDate: growthUpdatedDate,
+      'Set a tempo, pick the beats per bar and press start. The click is scheduled by the browser audio engine rather than a timer, so it stays steady even when the tab is busy. Use it to practice beatmatching, count phrases, or check whether a track is really at the BPM a detector reported.',
+    updatedDate: seoUpdatedDate,
     sections: [
       {
         heading: 'Using the metronome',
@@ -385,6 +392,21 @@ export const growthPages = Object.freeze([
           'Beatmatch by ear: play a track on one deck and match it to the metronome before trying two tracks.',
           'Check a tempo you measured: start the click at the detected BPM and listen whether it locks with the music, or drifts to half or double time.',
           'Tap practice: use the tap tempo tool alongside the click to see how close your taps land.',
+        ],
+      },
+      {
+        heading: 'Metronome tempos to practice with',
+        paragraphs: [
+          'If you are practicing for club DJing, start at 124 or 128 BPM: most house and techno lives between 120 and 135 BPM, and counting 16- and 32-bar phrases against the click at those tempos builds the timing you need for long blends. For drum and bass, practice at 174 BPM and count the half-time pulse at 87 BPM at the same time, because that is how the drums are felt.',
+          'Each tempo below has its own page with delay times, bar lengths and mixing notes, so you can check the numbers while the click runs.',
+        ],
+        links: [
+          { href: '/bpm/120', label: '120 BPM metronome notes: house and disco' },
+          { href: '/bpm/124', label: '124 BPM: tech house centre' },
+          { href: '/bpm/128', label: '128 BPM: house and techno standard' },
+          { href: '/bpm/130', label: '130 BPM: driving techno and trance' },
+          { href: '/bpm/174', label: '174 BPM: drum and bass standard' },
+          { href: '/guides/club-tempo-120-to-135', label: 'Guide: choosing a club tempo from 120 to 135 BPM' },
         ],
       },
       {
@@ -416,8 +438,18 @@ export const growthPages = Object.freeze([
         answer:
           'Yes. Type a value such as 127.5 in the number field. The slider moves in whole BPM steps, but the typed value is used exactly.',
       },
+      {
+        question: 'What BPM should I practice beatmatching at?',
+        answer:
+          'Practice at the tempo you play. For house and techno that is usually 124-128 BPM; for drum and bass, 174 BPM counted at half-time. Start with the click alone, then match one track to the click, then two tracks to each other.',
+      },
+      {
+        question: 'Is this metronome accurate enough to check a detected BPM?',
+        answer:
+          'Yes. The click is scheduled on the Web Audio clock, so its spacing does not drift with page load. Set it to the detected BPM and listen against the track: if the click and the kick stay together for 16 bars, the tempo is right; if they drift apart, adjust by 1 BPM and try again.',
+      },
     ],
-    relatedPageIds: ['tap-tempo', 'bars-to-time', 'beatmatching-guide'],
+    relatedPageIds: ['tap-tempo', 'home', 'beatmatching-guide', 'club-tempo-guide'],
   },
   {
     id: 'bpm-reference-table',
@@ -492,5 +524,267 @@ export const growthPages = Object.freeze([
       },
     ],
     relatedPageIds: ['bpm-to-ms', 'genre-guide', 'bpm-converter'],
+  },
+  {
+    id: 'find-bpm-guide',
+    path: '/guides/how-to-find-bpm-of-a-song',
+    category: 'guide',
+    structuredDataType: 'Article',
+    title: 'How to Find the BPM of a Song: 4 Free Ways | BPM Techno',
+    description:
+      'Find the BPM of any song free in your browser: microphone counter, audio file or URL analysis, tap tempo, and a metronome check for half-time and double-time readings.',
+    heading: 'How to find the BPM of a song',
+    lede:
+      'There are four practical ways to get a tempo, and the right one depends on what you have: music playing in the room, a file on your device, a direct audio link, or just your own sense of the beat. All four run free in the browser here, and none of them uploads your audio.',
+    publishedDate: seoUpdatedDate,
+    updatedDate: seoUpdatedDate,
+    sections: [
+      {
+        heading: '1. Music is playing: use the real-time BPM counter',
+        paragraphs: [
+          'If the song is playing through speakers, the microphone counter is the fastest route. Start it, allow microphone access, and let it hear a section with a steady kick, snare or hi-hat pattern for several bars. The estimate stabilizes as the analyzer compares repeated beat intervals, so judge the settled number, not the first one that appears.',
+          'Keep the device where it hears the music clearly without clipping, and avoid intros, breakdowns and speech, which give the detector little rhythmic information. The audio is analyzed locally in the browser and is not sent to a server.',
+        ],
+        links: [
+          { href: '/', label: 'Free online BPM counter (microphone)' },
+          { href: '/guides/real-time-bpm-counter', label: 'How to use a real-time BPM counter well' },
+        ],
+      },
+      {
+        heading: '2. You have the file: analyze it without uploading',
+        paragraphs: [
+          'A local audio file gives the cleanest signal, so it usually gives the most reliable result. Choose the track on your device and it is decoded and analyzed in browser memory; the file itself is not uploaded. A direct link to an MP3 or WAV file works too, as long as the hosting server allows the browser to read it (CORS). Streaming-service pages are not direct audio links and will not work.',
+          'Full-length, full-quality files beat short previews: more bars of steady drums means a more confident estimate, and severe compression softens the transients the detector listens for.',
+        ],
+        links: [
+          { href: '/upload', label: 'Analyze BPM from an audio file or URL' },
+          { href: '/guides/analyze-audio-url', label: 'How to analyze BPM from an audio URL' },
+        ],
+      },
+      {
+        heading: '3. No microphone or noisy room: tap the beat',
+        paragraphs: [
+          'Tap tempo needs nothing but your timing. Tap the button on every beat, following one repeated element such as the kick or snare, for at least four and ideally eight beats. The tool averages your recent intervals, so one early or late tap does not ruin the result.',
+          'Manual tapping is also the best cross-check when an automatic result feels wrong. If you tap 87 while the detector said 174, you have found a half-time/double-time disagreement, not an error: both describe the same grid.',
+        ],
+        links: [
+          { href: '/tools/tap-tempo', label: 'Free tap tempo counter' },
+          { href: '/tools/bpm-converter', label: 'Half-time and double-time BPM converter' },
+        ],
+      },
+      {
+        heading: '4. Verify the result with a metronome',
+        paragraphs: [
+          'Whatever number you get, verify it before you grid a track or plan a mix around it. Set the metronome to the detected BPM and listen to the click against the music for 16 bars. If click and kick stay together, the tempo is right. If they drift apart, the true tempo is about 1 BPM away in the direction of the drift; if the click lands on every second beat, you are looking at a half-time reading.',
+          'This check takes half a minute and catches the two mistakes detectors actually make: a small error of 1-2 BPM, and a half/double-time interpretation.',
+        ],
+        links: [
+          { href: '/tools/metronome', label: 'Free online metronome, 30 to 300 BPM' },
+          { href: '/guides/beatmatching', label: 'Beatmatching guide for beginners' },
+        ],
+      },
+      {
+        heading: 'What BPM should you expect?',
+        paragraphs: [
+          'Use genre as a sanity check. Most house and techno sits at 120-135 BPM, drum and bass at 170-176, hip-hop at 70-100 and pop across 90-130. A result far outside the range for the style usually means a half-time or double-time reading: 87 and 174, or 64 and 128, are the same pulse counted two ways.',
+        ],
+        links: [
+          { href: '/guides/genre-bpm-ranges', label: 'Typical BPM ranges by music genre' },
+          { href: '/guides/club-tempo-120-to-135', label: 'Club tempo guide: 120 to 135 BPM' },
+          { href: '/bpm', label: 'BPM chart: every tempo from 60 to 200' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the most accurate way to find the BPM of a song?',
+        answer:
+          'Analyzing the audio file itself, because the signal is clean and complete. Microphone detection is nearly as good with a clear, steady section, and tap tempo is the best cross-check. Whichever you use, verify with a metronome for 16 bars before trusting the number.',
+      },
+      {
+        question: 'Can I find the BPM of a song without uploading it?',
+        answer:
+          'Yes. The microphone counter, file analyzer and tap tempo on BPM Techno all run locally in your browser. The audio file is decoded in memory on your device and is not sent to a server.',
+      },
+      {
+        question: 'Why do two BPM tools give different results for the same song?',
+        answer:
+          'Usually they are counting different metrical levels: one reports half-time and the other double-time, such as 87 versus 174 BPM. Live recordings with tempo drift, breakdown-heavy sections and heavy syncopation can also produce small differences of 1-2 BPM.',
+      },
+    ],
+    relatedPageIds: ['home', 'tap-tempo', 'metronome', 'genre-guide'],
+  },
+  {
+    id: 'club-tempo-guide',
+    path: '/guides/club-tempo-120-to-135',
+    category: 'guide',
+    structuredDataType: 'Article',
+    title: 'Club Tempo Guide: 120 to 135 BPM House & Techno | BPM Techno',
+    description:
+      'What 120, 122, 124, 126, 128, 130, 132 and 135 BPM feel like in a club set, which genres live at each tempo, and how far a pitch fader has to move to mix between them.',
+    heading: 'Club tempo guide: 120 to 135 BPM',
+    lede:
+      'Almost all house, tech house, techno and trance is produced between 120 and 135 BPM, but those 15 BPM contain several different rooms. This guide maps the band so you can choose a set tempo on purpose instead of drifting into one.',
+    publishedDate: seoUpdatedDate,
+    updatedDate: seoUpdatedDate,
+    sections: [
+      {
+        heading: 'The club band at a glance',
+        table: {
+          headers: ['Tempo', 'Feels like', 'Typical genres'],
+          rows: [
+            ['120 BPM', 'Warm, groovy, two beats per second', 'Deep house, disco edits, pop-dance'],
+            ['122 BPM', 'Driving but relaxed', 'Melodic and progressive house'],
+            ['124 BPM', 'Peak-time house centre', 'Tech house, club house'],
+            ['126 BPM', 'Driving with groove', 'Melodic techno, harder house'],
+            ['128 BPM', 'The club standard; 16 bars = 30 s', 'House, techno, trance'],
+            ['130 BPM', 'Urgent; top of classic house', 'Driving techno, trance'],
+            ['132 BPM', 'Fast and functional', 'Techno, classic trance'],
+            ['135 BPM', 'Top of the club band', 'Trance, hard techno, slowest dubstep grids'],
+          ],
+        },
+        paragraphs: [
+          'Odd tempos such as 121, 123, 127 and 129 are usually the neighbouring even tempo pitched or measured slightly off. Treat them as part of the same band and beatmatch by ear; each tempo page linked below has the exact delay, bar and pitch numbers.',
+        ],
+        links: [
+          { href: '/bpm/120', label: '120 BPM: ms per beat and DJ notes' },
+          { href: '/bpm/124', label: '124 BPM: tech house centre' },
+          { href: '/bpm/128', label: '128 BPM: house and techno standard' },
+          { href: '/bpm/132', label: '132 BPM: fast techno and trance' },
+          { href: '/bpm/135', label: '135 BPM: top of the club band' },
+        ],
+      },
+      {
+        heading: 'Choosing a set tempo',
+        bullets: [
+          'Warm-up: start at 118-122 BPM and let the room fill before pushing. A floor that arrives to 128 has nowhere to go.',
+          'Peak time: 124-128 BPM covers most house and techno rooms. Hold a tempo for several tracks; constant pitch-riding sounds restless.',
+          'Harder rooms: 130-135 BPM reads as techno or trance to most crowds. Decide before the set whether you are going there, because coming back down needs a bridge track.',
+          'Small rooms and early slots favour the low end of the band; big systems and late slots favour 128 and above.',
+        ],
+      },
+      {
+        heading: 'Moving between tempos in the band',
+        paragraphs: [
+          'The whole 120-135 band is mixable without heroics. A ±8% pitch fader covers roughly 115-140 BPM from a 128 BPM track, and moves of 2 BPM are about 1.6% pitch, well inside a semitone, so vocals stay natural without key lock. The audible steps are the genre steps: 122 to 128 is a lift, 128 to 135 is a change of room, and 135 back to 124 needs an intermediate track around 130.',
+          'Plan tempo as an arc, not a staircase. Two or three tracks at each tempo, with the biggest lift saved for the moment the floor is full, feels more deliberate than +1 BPM every track.',
+        ],
+        links: [
+          { href: '/tools/pitch-range', label: 'Pitch range and key change calculator' },
+          { href: '/guides/beatmatching', label: 'Beatmatching guide for beginners' },
+          { href: '/tools/metronome', label: 'Practice phrase counting with the metronome' },
+        ],
+      },
+      {
+        heading: 'Producing inside the band',
+        paragraphs: [
+          'Pick the tempo before the arrangement, because phrase lengths change with it: 16 bars last 32 s at 120 BPM, exactly 30 s at 128 and 28.4 s at 135. If a groove feels stiff, try 2 BPM slower before rewriting parts; if it feels polite, 2 BPM faster often fixes it without new drums. And check the half-time reading: a 128 BPM track counted at 64 is the same grid, which matters when you send stems or sync hardware.',
+        ],
+        links: [
+          { href: '/tools/bars-to-time', label: 'Bars to seconds calculator' },
+          { href: '/tools/bpm-to-ms', label: 'BPM to milliseconds and delay calculator' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What BPM is house music?',
+        answer:
+          'Most club house sits at 120-128 BPM, with deep house at the low end and tech house around 124-126. Disco edits and warm-up sets often run 118-122.',
+      },
+      {
+        question: 'What BPM is techno?',
+        answer:
+          'Techno is usually 125-135 BPM in club sets, with 126-130 the most common working range and harder styles pushing to 140 and beyond.',
+      },
+      {
+        question: 'Is 128 BPM fast?',
+        answer:
+          '128 BPM is standard peak-time club tempo: fast enough to drive a floor, slow enough to groove. It feels fast next to 120 BPM warm-up house and relaxed next to 135 BPM trance or 174 BPM drum and bass.',
+      },
+    ],
+    relatedPageIds: ['genre-guide', 'beatmatching-guide', 'metronome', 'bpm-hub'],
+  },
+  {
+    id: 'drum-and-bass-174-guide',
+    path: '/guides/174-bpm-drum-and-bass',
+    category: 'guide',
+    structuredDataType: 'Article',
+    title: '174 BPM Drum and Bass: Half-Time & Mixing Guide | BPM Techno',
+    description:
+      'Why drum and bass sits at 174 BPM, why detectors report 87 BPM instead, how to mix and produce at 174, and how to transition into or out of a drum and bass set.',
+    heading: '174 BPM drum and bass guide',
+    lede:
+      '174 BPM is the standard tempo of modern drum and bass, and the tempo most likely to confuse a BPM detector, because the drums are felt at half-time. Here is how the grid works, how to mix on it, and how to get in and out of it.',
+    publishedDate: seoUpdatedDate,
+    updatedDate: seoUpdatedDate,
+    sections: [
+      {
+        heading: 'Why 174 BPM, and why it feels like 87',
+        paragraphs: [
+          'Most modern drum and bass is produced at 170-176 BPM, with 174 as the shared standard that sample packs, DJ grids and project templates assume. The kick and snare pattern, however, places the snare like a backbeat at half the tempo, so your body counts 87 BPM while the hats, rides and bass edits run at 174.',
+          'That is why a detector or a library tag may say 87 for a track that is unmistakably drum and bass. Neither number is wrong; they are two counts of the same grid. Double 87 to grid and mix it as drum and bass, and halve 174 if you want to blend it with hip-hop, dub or downtempo.',
+        ],
+        links: [
+          { href: '/bpm/174', label: '174 BPM: ms per beat, delay times and DJ notes' },
+          { href: '/bpm/87', label: '87 BPM: the half-time reading' },
+          { href: '/tools/bpm-converter', label: 'Half-time and double-time converter' },
+        ],
+      },
+      {
+        heading: 'Mixing at 174 BPM',
+        paragraphs: [
+          'Phrases turn over fast: a bar lasts 1.379 s and 16 bars take about 22 seconds, so a 32-bar intro gives you roughly 44 seconds to mix in. Exact grids matter more than in house music, because a 1 BPM error drifts a full beat in about a minute, and the flam between two kicks is audible long before that. Verify a doubtful tag with tap tempo or the metronome before a long blend.',
+          'Pitch moves are small in percentage terms: 170 to 174 BPM is +2.35% and 178 down to 174 is -2.25%, both inside a semitone. The practical limit is not the fader but the bass: two rolling basslines at slightly different tempos clash quickly, so mix on intros, breakdowns and drum-only sections.',
+        ],
+        links: [
+          { href: '/tools/tap-tempo', label: 'Tap tempo counter: verify a 174 tag by ear' },
+          { href: '/tools/metronome', label: 'Metronome: count 174 and 87 at the same time' },
+          { href: '/guides/beatmatching', label: 'Beatmatching guide for beginners' },
+        ],
+      },
+      {
+        heading: 'Producing at 174 BPM',
+        bullets: [
+          'Write the drum pattern against the 87 BPM half-time pulse, then add hats and percussion at full 174 speed.',
+          'One beat is 344.83 ms and a dotted-eighth delay is 258.62 ms; use tempo sync rather than typing rounded values.',
+          'Keep sub-bass notes short enough to clear the next kick: at 174 BPM the next beat arrives every 345 ms.',
+          'Arrange in 16- and 32-bar phrases (about 22 s and 44 s) so DJs can mix your intro and outro.',
+        ],
+        links: [
+          { href: '/tools/bpm-to-ms', label: 'BPM to milliseconds and delay calculator' },
+          { href: '/tools/bars-to-time', label: 'Bars to seconds calculator' },
+        ],
+      },
+      {
+        heading: 'Getting into and out of drum and bass',
+        paragraphs: [
+          'The cleanest entrance is through the half-time door: mix an 87 BPM hip-hop, dub or downtempo track into a 174 intro and let the drums double the energy without changing the pulse. The cleanest exit is the reverse, through a breakdown that drops to half-time.',
+          'Jumping straight between 174 and 120-135 BPM club tempo rarely blends; cut on a drop, use a breakdown with no drums, or bridge through a track that changes tempo. Planning one of those moments is better than forcing a pitch fader across a 40 BPM gap.',
+        ],
+        links: [
+          { href: '/guides/club-tempo-120-to-135', label: 'Club tempo guide: 120 to 135 BPM' },
+          { href: '/guides/genre-bpm-ranges', label: 'Typical BPM ranges by music genre' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'What BPM is drum and bass?',
+        answer:
+          'Modern drum and bass is mostly 170-176 BPM, with 174 BPM as the standard. Older jungle often sits a little slower, around 160-170 BPM.',
+      },
+      {
+        question: 'Why does my BPM detector say 87 for a drum and bass track?',
+        answer:
+          'Because the kick and snare are felt at half-time. 87 BPM is exactly half of 174, so the detector is counting the backbeat instead of the full grid. Double the result to mix it as drum and bass.',
+      },
+      {
+        question: 'How long is a 16-bar phrase at 174 BPM?',
+        answer:
+          'About 22.07 seconds. A bar at 174 BPM lasts 1.379 seconds, so 16 bars take 22.07 seconds and 32 bars about 44.14 seconds.',
+      },
+    ],
+    relatedPageIds: ['genre-guide', 'tap-tempo', 'metronome', 'club-tempo-guide'],
   },
 ]);
