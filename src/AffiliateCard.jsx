@@ -17,6 +17,7 @@ const VIEWABLE_DURATION_MS = 1000;
 function AffiliateCard({ campaignId, placement }) {
   const appInsights = useContext(TelemetryContext);
   const campaign = getAffiliateCampaign(campaignId);
+  const isEnabled = Boolean(campaign.href);
   const cardRef = useRef(null);
   const titleId = useId();
   const gaTrackedEvents = useRef(new Set());
@@ -56,8 +57,10 @@ function AffiliateCard({ campaignId, placement }) {
   );
 
   useEffect(() => {
-    trackOnce('affiliate_impression');
-  }, [trackOnce]);
+    if (isEnabled) {
+      trackOnce('affiliate_impression');
+    }
+  }, [isEnabled, trackOnce]);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -101,6 +104,11 @@ function AffiliateCard({ campaignId, placement }) {
     });
   };
 
+  // Placeholder campaigns stay invisible until their env id is set.
+  if (!isEnabled) {
+    return null;
+  }
+
   return (
     <aside
       className="affiliate-card"
@@ -123,7 +131,7 @@ function AffiliateCard({ campaignId, placement }) {
         {campaign.callToAction}
       </a>
       <p className="affiliate-card__disclosure">
-        As an Amazon Associate I earn from qualifying purchases.{' '}
+        {campaign.disclosure}{' '}
         <a href="/affiliate-disclosure">How affiliate links work</a>.
       </p>
     </aside>

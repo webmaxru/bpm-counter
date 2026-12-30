@@ -18,6 +18,7 @@ import { getPublishingPage } from './content/publishingPages';
 import { useContentTelemetry } from './useContentTelemetry';
 import { APP_INSIGHTS_BYPASS_FETCH } from './telemetryPrivacy';
 import NativeShareButton from './NativeShareButton';
+import AffiliateCard from './AffiliateCard.jsx';
 import posthog, { isPostHogConfigured } from './posthog';
 import posthogLog from './posthogLog';
 
@@ -247,6 +248,10 @@ function Upload(props) {
         </section>
 
         <PublishingSections page={uploadPublishingPage} />
+        <AffiliateCard
+          campaignId="loopmasters-samples"
+          placement="upload_contextual"
+        />
       </article>
       <RelatedPublishingPages page={uploadPublishingPage} />
     </main>

@@ -238,6 +238,37 @@ Your app is ready to be deployed!
 
 The production-ready service worker will also be generated.
 
+### Consent, affiliate programs and embed widget
+
+Google Consent Mode v2 defaults (`ad_storage`, `analytics_storage`,
+`ad_user_data`, `ad_personalization` = `denied`) are set inline in
+`index.html` and via `src/consent.js` before GA4 or AdSense initialize.
+That is not a CMP by itself: the owner must enable a Google-certified CMP
+(AdSense → Privacy & messaging → European regulations message) so EEA/UK/CH
+visitors get a consent choice whose update can grant personalization;
+without it tags stay in denied/cookieless mode. In AdSense, also consider
+disabling Auto ads anchor/vignette formats and excluding areas around the
+tool controls, or turning Auto ads off in favour of the manual units.
+
+Affiliate cards: Amazon Associates is live. Plugin Boutique, Loopmasters
+(one shared Post Affiliate Pro account) and Thomann are wired as contextual
+cards below the tools but stay hidden until the owner joins each program
+and sets the build-time secrets `VITE_AFFILIATE_PLUGIN_BOUTIQUE_ID`,
+`VITE_AFFILIATE_LOOPMASTERS_ID` and/or `VITE_AFFILIATE_THOMANN_AFFID`
+(each with an optional `*_URL_TEMPLATE` override containing `{id}`; see
+`.env.example`). Setting a secret and redeploying enables that merchant;
+each card carries its own per-merchant disclosure. Note: the Azure
+Static Web Apps workflow must also pass these six `VITE_AFFILIATE_*` values
+through in its `env:` block (like the existing `VITE_*` secrets) before the
+secrets reach the production build.
+
+`/embed` offers a free tap-tempo iframe widget (`/embed/tap-tempo`, no ads,
+affiliate links or analytics) in exchange for a visible backlink to
+bpmtech.no. Framing is allowed only for `/embed` and `/embed/tap-tempo`
+(`Content-Security-Policy: frame-ancestors *` in
+`src/staticwebapp.config.json`); every other route sends
+`frame-ancestors 'self'`.
+
 ### Advertising providers
 
 The build enables Google AdSense by default. Set `VITE_AD_PROVIDERS` to a comma-separated list of `adsense`, `amazon`, or both to choose the providers loaded by the site. The AdSense publisher ID can be overridden with `VITE_ADSENSE_CLIENT_ID`; an Amazon Ads script URL can be overridden with `VITE_AMAZON_ADS_SCRIPT_URL`.

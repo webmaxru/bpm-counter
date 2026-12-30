@@ -139,6 +139,21 @@
             "headers": {
                 "cache-control": "must-revalidate, max-age=15770000"
             }
+        },
+        {
+            "route": "/embed",
+            "rewrite": "/embed/index.html",
+            "headers": {
+                "Content-Security-Policy": "frame-ancestors *"
+            }
+        },
+        {
+            "route": "/embed/tap-tempo",
+            "rewrite": "/index.html",
+            "headers": {
+                "Content-Security-Policy": "frame-ancestors *",
+                "X-Robots-Tag": "noindex, nofollow"
+            }
         }
     ],
     "responseOverrides": {
@@ -151,7 +166,7 @@
     },
     "globalHeaders": {
         "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "DENY"
+        "Content-Security-Policy": "frame-ancestors 'self'"
     },
     "mimeTypes": {
         ".json": "text/json",

@@ -10,6 +10,8 @@ import {
 import { getPublishingPage } from './content/publishingPages';
 import { useContentTelemetry } from './useContentTelemetry';
 import { getInArticleSectionIndex } from './adPlacement';
+import AffiliateCard from './AffiliateCard.jsx';
+import { contextualAffiliateByPageId } from './affiliateCampaigns.js';
 import './Publishing.css';
 
 /**
@@ -34,6 +36,12 @@ function ToolPageLayout({ pageId, page: pageProp, children }) {
             hasInteractiveTool: true,
           })}
         />
+        {contextualAffiliateByPageId[page.id] ? (
+          <AffiliateCard
+            campaignId={contextualAffiliateByPageId[page.id]}
+            placement={`${page.id}_contextual`}
+          />
+        ) : null}
         <PublishingFaq page={page} />
       </article>
       <MultiplexAd page={page} />

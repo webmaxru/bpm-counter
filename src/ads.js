@@ -1,4 +1,5 @@
 import { isAdEligiblePath } from './adPlacement.js';
+import { applyConsentModeDefaults } from './consent.js';
 
 export const AD_PROVIDERS = Object.freeze({
   ADSENSE: 'adsense',
@@ -71,6 +72,9 @@ function appendScript({ id, src, crossOrigin }) {
 }
 
 function loadAdScripts() {
+  // Consent defaults (denied) must precede the AdSense script; the CMP
+  // update then controls personalization.
+  applyConsentModeDefaults();
   if (adsConfig.providers.includes(AD_PROVIDERS.ADSENSE)) {
     appendScript({
       id: 'adsense-script',
