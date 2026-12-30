@@ -32,6 +32,19 @@ if (!isPostHogConfigured) {
     // No cookies or local/session storage. "Enable cookieless tracking" must be
     // on in the PostHog project settings, otherwise these events are ignored.
     cookieless_mode: 'always',
+    // Session replay stays off in code regardless of the project setting, so
+    // no DOM recording (or replay console-log capture) can start from here.
+    disable_session_recording: true,
+    capture_heatmaps: false,
+    // Cookieless audience measurement only: never create person profiles.
+    person_profiles: 'never',
+    autocapture: {
+      // Clicks only: no change/submit events, and never capture form values
+      // (a pasted audio URL must not leave the browser in an event).
+      dom_event_allowlist: ['click'],
+      capture_value_css_selector_allowlist: [],
+      element_attribute_ignorelist: ['value', 'href', 'title', 'placeholder'],
+    },
     logs: {
       serviceName: 'bpm-counter-web',
       environment: import.meta.env.MODE,

@@ -671,7 +671,7 @@ export const publishingPages = Object.freeze([
     heading: 'Privacy policy',
     lede:
       'This policy explains the data used by BPM Techno and the boundaries between browser-local audio processing, application telemetry, and third-party services. The native iOS app has a separate, stricter policy.',
-    updatedDate: '2026-11-18',
+    updatedDate: '2026-12-30',
     sections: [
       {
         heading: 'Native iOS app',
@@ -701,7 +701,8 @@ export const publishingPages = Object.freeze([
       {
         heading: 'Analytics and diagnostics',
         paragraphs: [
-          'BPM Techno uses analytics and diagnostics services provided by Google and Microsoft to understand feature usage, performance, and errors. These services may process device, browser, page, network, and interaction information according to their own terms and privacy documentation.',
+          'BPM Techno uses PostHog (EU region) for cookieless audience measurement: page views, feature usage, performance, and error events. PostHog is configured without cookies or browser storage, without session recording or heatmaps, and without person profiles. Visitors are counted with a daily-rotating, privacy-preserving server-side hash; IP address and user agent are used to compute that hash and are not stored with the events.',
+          'BPM Techno also uses analytics and diagnostics services provided by Google and Microsoft to understand feature usage, performance, and errors. These services may process device, browser, page, network, and interaction information according to their own terms and privacy documentation.',
           'Analytics records the page route without query strings. Audio URLs are not included in analytics events or automatic request monitoring. The analyzer URL is still visible to your browser, the audio host, and infrastructure that handles the original page request.',
           'Do not include personal information in URLs submitted to the audio analyzer because URLs can appear in browser, hosting, or network logs.',
         ],

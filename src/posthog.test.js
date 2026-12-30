@@ -28,6 +28,19 @@ describe('posthog', () => {
         ui_host: 'https://eu.posthog.com',
         defaults: '2026-08-30',
         cookieless_mode: 'always',
+        disable_session_recording: true,
+        capture_heatmaps: false,
+        person_profiles: 'never',
+        autocapture: {
+          dom_event_allowlist: ['click'],
+          capture_value_css_selector_allowlist: [],
+          element_attribute_ignorelist: [
+            'value',
+            'href',
+            'title',
+            'placeholder',
+          ],
+        },
       })
     );
   });

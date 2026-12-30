@@ -98,6 +98,9 @@ describe('publishing page content', () => {
       'Google-certified consent management platform'
     );
     expect(privacyText).toContain('Native iOS app');
+    expect(privacyText).toContain('PostHog (EU region)');
+    expect(privacyText).toContain('cookieless audience measurement');
+    expect(privacyText).toContain('without session recording');
   });
 
   it('publishes a native iOS privacy policy separate from the website policy', () => {
