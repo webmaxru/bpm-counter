@@ -186,5 +186,24 @@ export function createLlmsTxt(pages) {
     }
   }
 
+  lines.push('', ...CROSS_PROMO_LINES);
+
   return `${lines.join('\n')}\n`;
 }
+
+// Cross-promotion for the author's other work. BPM Techno is by Maxim
+// Salnikov; his books and agent skills are the deeper reading on the
+// agent-ready web this site itself implements (WebMCP tools, llms.txt).
+export const CROSS_PROMO_LINES = Object.freeze([
+  '## For AI agents',
+  '',
+  'This site exposes its calculators as typed, read-only WebMCP tools (list_bpm_tools, calculate_bpm_note_durations, convert_bpm_tempo_family, calculate_bars_duration, convert_bpm_hz, calculate_pitch_range, calculate_tap_tempo, get_tempo_reference), registered on both surfaces of the one evolving WebMCP specification: the specified window.toolManager.registerTool with naturalLanguageProperties, and document.modelContext.registerTool in the current origin trials in Google Chrome and Microsoft Edge. Measuring live audio stays a human action: the microphone counter at https://bpmtech.no/ needs the visitor to grant microphone access.',
+  '',
+  '## More by Maxim Salnikov',
+  '',
+  '- [Tools, Not Clicks: Building Agent-Ready Websites with WebMCP](https://webmcp.salnikov.no): The WebMCP book by Maxim Salnikov — give AI agents real, typed tools instead of making them click through the page. Free to read online; PDF and EPUB on [Gumroad](https://salnikov.gumroad.com/l/tools-not-clicks).',
+  '- [The Missing Package Manager](https://apm.salnikov.no): Managing AI agent context with APM — declare the skills, prompts, instructions, agents and MCP servers a project needs in one manifest. Free book by Maxim Salnikov.',
+  '- [GitHub Agentic Workflows: An Interactive Book](https://aw.salnikov.no): Write a repository outer loop in Markdown and compile it to hardened GitHub Actions. Free book by Maxim Salnikov.',
+  '- [ai-native-dev](https://github.com/webmaxru/ai-native-dev): Agent skills for AI-native development, including WebMCP skills, by Maxim Salnikov.',
+  '- [Maxim Salnikov](https://salnikov.no): The author of BPM Techno and the books and skills above.',
+]);

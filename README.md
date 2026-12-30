@@ -242,6 +242,12 @@ The production-ready service worker will also be generated.
 
 The build enables Google AdSense by default. Set `VITE_AD_PROVIDERS` to a comma-separated list of `adsense`, `amazon`, or both to choose the providers loaded by the site. The AdSense publisher ID can be overridden with `VITE_ADSENSE_CLIENT_ID`; an Amazon Ads script URL can be overridden with `VITE_AMAZON_ADS_SCRIPT_URL`.
 
+### For AI agents
+
+[bpmtech.no](https://bpmtech.no) is agent-ready: [/llms.txt](https://bpmtech.no/llms.txt) indexes every page (each also available as Markdown via [/agentprose.json](https://bpmtech.no/agentprose.json)), and the calculators are exposed as typed, read-only [WebMCP](https://webmachinelearning.github.io/webmcp/) tools (`list_bpm_tools`, `calculate_bpm_note_durations`, `convert_bpm_tempo_family`, `calculate_bars_duration`, `convert_bpm_hz`, `calculate_pitch_range`, `calculate_tap_tempo`, `get_tempo_reference` in `src/webmcpTools.js`), registered on both surfaces of the one evolving specification — the specified `window.toolManager.registerTool` with `naturalLanguageProperties`, and `document.modelContext.registerTool` in the current origin trials in Google Chrome and Microsoft Edge. Live microphone measurement stays a human action.
+
+More by the author: [*Tools, Not Clicks: Building Agent-Ready Websites with WebMCP*](https://webmcp.salnikov.no) (free online; PDF/EPUB on [Gumroad](https://salnikov.gumroad.com/l/tools-not-clicks)), [*The Missing Package Manager*](https://apm.salnikov.no) and [*GitHub Agentic Workflows*](https://aw.salnikov.no) (free), and the [ai-native-dev](https://github.com/webmaxru/ai-native-dev) agent skills.
+
 ## About
 
 ### Credits
