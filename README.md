@@ -257,7 +257,10 @@ and sets the build-time secrets `VITE_AFFILIATE_PLUGIN_BOUTIQUE_ID`,
 `VITE_AFFILIATE_LOOPMASTERS_ID` and/or `VITE_AFFILIATE_THOMANN_AFFID`
 (each with an optional `*_URL_TEMPLATE` override containing `{id}`; see
 `.env.example`). Setting a secret and redeploying enables that merchant;
-each card carries its own per-merchant disclosure.
+each card carries its own per-merchant disclosure. Note: the Azure
+Static Web Apps workflow must also pass these six `VITE_AFFILIATE_*` values
+through in its `env:` block (like the existing `VITE_*` secrets) before the
+secrets reach the production build.
 
 `/embed` offers a free tap-tempo iframe widget (`/embed/tap-tempo`, no ads,
 affiliate links or analytics) in exchange for a visible backlink to
