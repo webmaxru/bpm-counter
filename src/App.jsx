@@ -37,6 +37,8 @@ import {
   SiteNav,
 } from './SiteChrome';
 import AdRouteGuard from './AdRouteGuard';
+import EmbedPage from './EmbedPage.jsx';
+import EmbedWidget from './EmbedWidget.jsx';
 import { getLocaleForPath, getStrings } from './i18n';
 import { isNativeApp, openExternalUrl } from './nativePlatform';
 
@@ -46,6 +48,12 @@ function getCurrentAppStrings() {
 }
 
 function App() {
+  // The embed widget runs inside third-party pages: no site chrome, ads,
+  // affiliate cards or telemetry providers.
+  if (window.location.pathname.startsWith('/embed/tap-tempo')) {
+    return <EmbedWidget />;
+  }
+
   const query = new URLSearchParams(window.location.search);
   const isDebug = query.get('debug') === 'true';
   const isForcedViz = query.get('viz') === 'true';
@@ -218,6 +226,7 @@ function App() {
                   path="/contact"
                   element={<PublishingPage pageId="contact" />}
                 />
+                <Route path="/embed" element={<EmbedPage />} />
                 <Route path="/upload" element={<Upload isDebug={isDebug} log={log} />} />
                 <Route path="/tools/tap-tempo" element={<TapTempo />} />
                 <Route path="/tools/bpm-to-ms" element={<BpmToMs />} />

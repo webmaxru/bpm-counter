@@ -130,6 +130,20 @@ describe('AffiliateCard', () => {
     });
   });
 
+  it('renders nothing for placeholder campaigns without an env id', () => {
+    const { container } = render(
+      <TelemetryContext.Provider value={mockAppInsights}>
+        <AffiliateCard
+          campaignId="thomann-gear"
+          placement="tap-tempo_contextual"
+        />
+      </TelemetryContext.Provider>
+    );
+
+    expect(container).toBeEmptyDOMElement();
+    expect(ReactGA.event).not.toHaveBeenCalled();
+  });
+
   it('does not crash when Application Insights is unavailable', () => {
     expect(() => {
       render(

@@ -10,7 +10,11 @@ const POSTHOG_API_HOST = 'https://yes.salnikov.no';
 // toolbar and in-app links resolve correctly.
 const POSTHOG_UI_HOST = 'https://eu.posthog.com';
 
-export const isPostHogConfigured = Boolean(posthogKey);
+const isEmbedWidget =
+  typeof window !== 'undefined' &&
+  window.location.pathname.startsWith('/embed/');
+
+export const isPostHogConfigured = Boolean(posthogKey) && !isEmbedWidget;
 
 if (!isPostHogConfigured) {
   // Warn instead of throwing: .env is not committed, so tests, CI and fresh

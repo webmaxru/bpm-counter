@@ -2,6 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Google Consent Mode v2 defaults: denied until a Google-certified
+         CMP (AdSense Privacy & messaging) sends a consent update. Must run
+         before GA4/AdSense; src/consent.js mirrors this for the bundle. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500,
+      });
+      window.__bpmConsentDefaultsApplied = true;
+    </script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>BPM Techno - Free Online Real-Time BPM Counter for DJ</title>

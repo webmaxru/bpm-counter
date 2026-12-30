@@ -711,7 +711,7 @@ export const publishingPages = Object.freeze([
         paragraphs: [
           'BPM Techno currently loads Google AdSense display advertising code. The enabled advertising provider is controlled by the build-time VITE_AD_PROVIDERS setting and defaults to AdSense; Amazon Ads can be enabled later by configuration.',
           'Google and its partners may use cookies, local storage, and device or browser information for ad delivery, measurement, fraud prevention, and personalization where consented.',
-          'Before Google ads are served to visitors in the European Economic Area, the United Kingdom, or Switzerland, BPM Techno will configure a Google-certified consent management platform integrated with the IAB Transparency and Consent Framework.',
+          'Google Consent Mode defaults on this site deny advertising and analytics storage until a consent choice is made. For visitors in the European Economic Area, the United Kingdom, or Switzerland, personalized advertising requires a Google-certified consent management platform integrated with the IAB Transparency and Consent Framework; without consent, Google tags run in denied, cookieless mode.',
         ],
         links: [
           {
@@ -910,6 +910,12 @@ export const publishingPages = Object.freeze([
         ],
       },
       {
+        heading: 'Affiliate programs',
+        paragraphs: [
+          'BPM Techno participates in the Amazon Associates program. Recommendations for other merchants, such as Plugin Boutique, Loopmasters or Thomann, appear only when BPM Techno has joined that merchant affiliate program, and each such card names the merchant that may pay the commission.',
+        ],
+      },
+      {
         heading: 'How recommendations are selected',
         paragraphs: [
           'Recommendations are chosen for relevance to DJing, music production, listening, or the current tool context. A commercial relationship does not guarantee that a product is appropriate for every user.',
@@ -924,6 +930,58 @@ export const publishingPages = Object.freeze([
       },
     ],
     relatedPageIds: ['privacy', 'terms', 'contact'],
+  },
+  {
+    id: 'embed',
+    path: '/embed',
+    category: 'hub',
+    structuredDataType: 'WebPage',
+    title: 'Embed the Free Tap Tempo BPM Widget | BPM Techno',
+    description:
+      'Add a free tap tempo BPM widget to your blog, lesson page or DJ site with one iframe snippet and a visible link back to BPM Techno.',
+    heading: 'Embed the tap tempo widget',
+    lede:
+      'Put a working tap tempo counter on your own page. The widget is free, needs no account or API key, and runs entirely in the visitor browser.',
+    updatedDate: '2026-12-30',
+    sections: [
+      {
+        heading: 'How to embed',
+        paragraphs: [
+          'Paste the snippet above into your page HTML. The recommended size is 360 by 320 pixels; the widget also works narrower on mobile layouts.',
+          'Keep the visible link under the widget: Free BPM counter by BPM Techno, pointing to https://bpmtech.no. That link is a condition of using the widget for free, and the widget itself carries the same credit.',
+        ],
+        steps: [
+          'Copy the iframe snippet from this page.',
+          'Paste it where the widget should appear in your article or lesson.',
+          'Keep the visible BPM Techno link directly under the iframe.',
+        ],
+      },
+      {
+        heading: 'What the widget does',
+        paragraphs: [
+          'Visitors tap along with a track and the widget shows the tempo in BPM from the most recent taps. It contains no advertising, no affiliate links and no analytics, and it does not set cookies.',
+          'For live microphone detection, audio file analysis, a metronome and BPM calculators, link readers to the full tools on bpmtech.no.',
+        ],
+        links: [
+          { label: 'Tap tempo tool', href: '/tools/tap-tempo' },
+          { label: 'Free BPM counter', href: '/' },
+          { label: 'All BPM tools', href: '/tools' },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can I embed the BPM widget for free?',
+        answer:
+          'Yes. Paste the snippet and keep the visible link to bpmtech.no under the widget. No account, API key or payment is needed.',
+      },
+      {
+        question: 'Does the widget show ads or track my visitors?',
+        answer:
+          'No. The embed widget contains no advertising, no affiliate links and no analytics, and it does not set cookies.',
+      },
+    ],
+    relatedPageIds: ['tap-tempo', 'tools-hub', 'home'],
   },
   ...growthPages,
   ...norwegianPages,

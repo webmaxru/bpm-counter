@@ -1,0 +1,44 @@
+.embed-widget {
+  box-sizing: border-box;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+}
+
+.embed-widget__result {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.embed-widget__unit {
+  margin: 0.25rem 0 1rem;
+  letter-spacing: 0.2em;
+}
+
+.embed-widget__actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.embed-widget__tap {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.embed-widget__reset {
+  min-height: 3rem;
+  padding: 0 1rem;
+  cursor: pointer;
+}
+
+.embed-widget__credit {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+}

@@ -28,6 +28,7 @@ export const STATIC_PUBLISHING_ROUTES = Object.freeze([
   '/terms',
   '/contact',
   '/affiliate-disclosure',
+  '/embed',
   '/bpm',
   '/no',
   '/no/verktoy',

@@ -513,10 +513,16 @@ function Home(props) {
           placement="home_initial"
         />
       ) : isResultReady ? (
-        <AffiliateCard
-          campaignId="dj-controllers"
-          placement="home_result"
-        />
+        <>
+          <AffiliateCard
+            campaignId="dj-controllers"
+            placement="home_result"
+          />
+          <AffiliateCard
+            campaignId="loopmasters-samples"
+            placement="home_result"
+          />
+        </>
       ) : null}
 
       {!isMobile ? (
