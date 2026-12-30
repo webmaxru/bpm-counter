@@ -82,6 +82,18 @@
             "rewrite": "/guides/bpm-reference-table/index.html"
         },
         {
+            "route": "/guides/how-to-find-bpm-of-a-song",
+            "rewrite": "/guides/how-to-find-bpm-of-a-song/index.html"
+        },
+        {
+            "route": "/guides/club-tempo-120-to-135",
+            "rewrite": "/guides/club-tempo-120-to-135/index.html"
+        },
+        {
+            "route": "/guides/174-bpm-drum-and-bass",
+            "rewrite": "/guides/174-bpm-drum-and-bass/index.html"
+        },
+        {
             "route": "/guides",
             "rewrite": "/guides/index.html"
         },

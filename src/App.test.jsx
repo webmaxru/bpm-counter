@@ -234,7 +234,7 @@ describe('App', () => {
     window.history.pushState({}, '', '/tools/tap-tempo');
     render(<App />);
     expect(
-      screen.getByRole('heading', { name: /Tap tempo BPM counter/i })
+      screen.getByRole('heading', { name: /Free tap tempo counter/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /Tap beat/i })
