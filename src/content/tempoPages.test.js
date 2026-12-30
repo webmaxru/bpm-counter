@@ -5,6 +5,8 @@ import {
   getGenreMatches,
   getNeighbourTempos,
   getPitchShift,
+  getPriorityTempoNote,
+  PRIORITY_TEMPOS,
   getTempoPageByPath,
   parseTempoSlug,
   tempoHubPage,
@@ -90,10 +92,51 @@ describe('tempo pages', () => {
   });
 
   it('lists every tempo on the hub', () => {
-    const hubLinks = tempoHubPage.sections.flatMap((section) => section.links);
+    const bandLinks = tempoHubPage.sections
+      .filter((section) => section.linkGrid)
+      .flatMap((section) => section.links);
 
-    expect(hubLinks).toHaveLength(141);
-    expect(hubLinks[0].href).toBe('/bpm/60');
-    expect(hubLinks.at(-1).href).toBe('/bpm/200');
+    expect(bandLinks).toHaveLength(141);
+    expect(bandLinks[0].href).toBe('/bpm/60');
+    expect(bandLinks.at(-1).href).toBe('/bpm/200');
+  });
+
+  it('enriches only the priority tempos with hand-written DJ notes', () => {
+    expect(PRIORITY_TEMPOS).toEqual([
+      120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133,
+      134, 135, 174,
+    ]);
+
+    const notes = PRIORITY_TEMPOS.map((bpm) => {
+      const page = createTempoPage(bpm);
+      const section = page.sections.find((entry) =>
+        entry.heading.startsWith('DJ notes:')
+      );
+
+      expect(section, `${bpm} DJ notes`).toBeTruthy();
+      expect(section.paragraphs.join(' ').length).toBeGreaterThan(300);
+      expect(section.links.length).toBeGreaterThanOrEqual(3);
+      expect(page.title).toContain(getPriorityTempoNote(bpm).descriptor);
+      return section.paragraphs.join(' ');
+    });
+    expect(new Set(notes).size).toBe(PRIORITY_TEMPOS.length);
+
+    [119, 136, 173, 175].forEach((bpm) => {
+      expect(getPriorityTempoNote(bpm)).toBeNull();
+      expect(
+        createTempoPage(bpm).sections.some((entry) =>
+          entry.heading.startsWith('DJ notes:')
+        )
+      ).toBe(false);
+    });
+  });
+
+  it('links the hub most-used section to every priority tempo', () => {
+    const mostUsed = tempoHubPage.sections[0];
+
+    expect(mostUsed.heading).toContain('Most-used tempos');
+    expect(mostUsed.links.map((link) => link.href)).toEqual(
+      PRIORITY_TEMPOS.map((bpm) => `/bpm/${bpm}`)
+    );
   });
 });

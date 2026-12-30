@@ -8,6 +8,9 @@ import {
 } from './tempoPages.js';
 
 const updatedDate = '2026-08-01';
+// Intent-page refresh, 2026-12-30 (home and tap tempo only, so other
+// pages keep their honest lastmod).
+const seoUpdatedDate = '2026-12-30';
 
 export const publishingPages = Object.freeze([
   {
@@ -15,13 +18,13 @@ export const publishingPages = Object.freeze([
     path: '/',
     category: 'tool',
     structuredDataType: 'WebApplication',
-    title: 'Free Real-Time BPM Counter for DJs | BPM Techno',
+    title: 'Free Online BPM Counter — Find a Song Tempo Live | BPM Techno',
     description:
-      'Measure the tempo of music playing near your microphone with a private, browser-based real-time BPM counter.',
-    heading: 'Free real-time BPM counter',
+      'Free online BPM counter: find the tempo of a song playing near your microphone in real time. Private and browser-based, with no upload and no sign-up. Built for DJs checking a track in the room.',
+    heading: 'Free online BPM counter',
     lede:
-      'Measure the tempo of a track playing in the room without uploading or recording the audio. BPM Techno analyzes the microphone stream inside your browser and shows a stable beats-per-minute estimate.',
-    updatedDate,
+      'Find the BPM of a song playing in the room, live through your microphone, without uploading or recording the audio. BPM Techno analyzes the stream inside your browser and shows a stable beats-per-minute estimate for DJs, producers and anyone checking a tempo.',
+    updatedDate: seoUpdatedDate,
     sections: [
       {
         heading: 'How to measure BPM in real time',
@@ -54,6 +57,20 @@ export const publishingPages = Object.freeze([
         ],
       },
       {
+        heading: "Other ways to find a song's BPM",
+        paragraphs: [
+          'The microphone counter is the fastest option when music is already playing, but it is not always the right one. If you have the track as a file, analyzing it directly gives the cleanest signal. If the room is noisy or the microphone is unavailable, tapping the beat yourself often beats automatic detection. And once you have a number, a metronome check tells you whether it is the tempo or its half-time twin.',
+        ],
+        links: [
+          { href: '/upload', label: 'Analyze BPM from an audio file or URL' },
+          { href: '/tools/tap-tempo', label: 'Tap tempo counter: tap the beat to find BPM' },
+          { href: '/tools/metronome', label: 'Free online metronome: verify the result' },
+          { href: '/guides/how-to-find-bpm-of-a-song', label: 'Guide: how to find the BPM of a song, 4 ways' },
+          { href: '/bpm/128', label: '128 BPM: the club standard in ms and delay times' },
+          { href: '/bpm/174', label: '174 BPM: drum and bass standard' },
+        ],
+      },
+      {
         heading: 'Microphone privacy',
         paragraphs: [
           'The live audio stream is processed locally with the Web Audio API. BPM Techno does not send the microphone audio to its server. Browser permission is still required because the browser protects access to the microphone.',
@@ -72,8 +89,18 @@ export const publishingPages = Object.freeze([
         answer:
           'Many rhythms have strong pulses at more than one metrical level. Both 70 and 140 BPM can describe the same timing grid, depending on whether you count the slower pulse or every subdivision.',
       },
+      {
+        question: 'How do I find the BPM of a song without a microphone?',
+        answer:
+          'Analyze the audio file directly, or tap the beat with the tap tempo counter. Both run in the browser without uploading the track, and the guide to finding a song BPM compares all four methods.',
+      },
+      {
+        question: 'Is this BPM counter free and private?',
+        answer:
+          'Yes. It is free with no sign-up, and the microphone stream is analyzed locally in your browser. The audio is not sent to a server or recorded.',
+      },
     ],
-    relatedPageIds: ['tap-tempo', 'metronome', 'bpm-converter', 'real-time-guide'],
+    relatedPageIds: ['find-bpm-guide', 'tap-tempo', 'metronome', 'upload'],
   },
   {
     id: 'about',
@@ -209,13 +236,13 @@ export const publishingPages = Object.freeze([
     path: '/tools/tap-tempo',
     category: 'tool',
     structuredDataType: 'WebApplication',
-    title: 'Tap Tempo BPM Counter | BPM Techno',
+    title: 'Free Tap Tempo Counter — Tap the Beat, Get BPM | BPM Techno',
     description:
-      'Tap along with a beat to calculate BPM from your timing, with practical guidance for consistent manual tempo measurement.',
-    heading: 'Tap tempo BPM counter',
+      'Free online tap tempo counter: tap along with any beat to calculate its BPM instantly. No microphone, no upload, no sign-up. The manual cross-check for DJs when automatic detection looks wrong.',
+    heading: 'Free tap tempo counter',
     lede:
-      'Tap the button in time with the beat. The tool averages your recent intervals and turns them into a BPM estimate without using the microphone.',
-    updatedDate,
+      'Tap the button in time with the beat and read the BPM. The tool averages your recent intervals into a stable tempo estimate without using the microphone, which makes it the fastest way to check a track by ear.',
+    updatedDate: seoUpdatedDate,
     sections: [
       {
         heading: 'How tap tempo works',
@@ -236,7 +263,15 @@ export const publishingPages = Object.freeze([
       {
         heading: 'When manual tapping is useful',
         paragraphs: [
-          'Tap tempo works well when microphone access is unavailable, the recording is noisy, or the rhythm is obvious to a listener but difficult for automatic onset detection. It is also useful for checking whether an automatic result should be interpreted at half-time or double-time.',
+          'Tap tempo works well when microphone access is unavailable, the recording is noisy, or the rhythm is obvious to a listener but difficult for automatic onset detection. It is also useful for checking whether an automatic result should be interpreted at half-time or double-time: if you tap 87 while a detector said 174, both of you are describing the same grid.',
+          'A common DJ workflow is to tap first, then verify. Tap eight beats to get the tempo, set the metronome to that BPM, and listen for drift against the track. If the click holds for 16 bars, the tempo is right.',
+        ],
+        links: [
+          { href: '/', label: 'Free online BPM counter (microphone)' },
+          { href: '/upload', label: 'Analyze BPM from an audio file or URL' },
+          { href: '/tools/metronome', label: 'Free online metronome: verify your tapped BPM' },
+          { href: '/guides/how-to-find-bpm-of-a-song', label: 'Guide: how to find the BPM of a song, 4 ways' },
+          { href: '/bpm/174', label: '174 BPM or 87? Drum and bass half-time explained' },
         ],
       },
     ],
@@ -251,8 +286,18 @@ export const publishingPages = Object.freeze([
         answer:
           'No. The tool only measures the timing of button presses in the browser.',
       },
+      {
+        question: 'How accurate is a tap tempo counter?',
+        answer:
+          'With eight consistent taps, usually within 1 BPM of the true tempo, which is enough to identify a track and start a beatmatch. For an exact grid, verify the result with the metronome against the music for 16 bars.',
+      },
+      {
+        question: 'Can I tap tempo on my phone?',
+        answer:
+          'Yes. The tap button works with touch, mouse, Enter and Space, and the page works offline after the first load, so it is usable in a club with poor signal.',
+      },
     ],
-    relatedPageIds: ['home', 'bpm-converter', 'beatmatching-guide', 'metronome'],
+    relatedPageIds: ['home', 'metronome', 'find-bpm-guide', 'bpm-converter'],
   },
   {
     id: 'bpm-to-ms',
